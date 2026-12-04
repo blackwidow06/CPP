@@ -6,7 +6,7 @@
 #    By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/17 14:46:51 by malavaud          #+#    #+#              #
-#    Updated: 2026/11/17 14:46:57 by malavaud         ###   ########.fr        #
+#    Updated: 2026/12/04 10:21:31 by malavaud         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,13 @@ NAME = bureaucrat
 CC = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = Bureaucrat.cpp main.cpp 
+SRC = Bureaucrat.cpp \
+		main.cpp \
+		AForm.cpp \
+		ShrubberyCreationForm.cpp \
+		RobotomyRequestForm.cpp \
+		PresidentialPardonForm.cpp 
+
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)

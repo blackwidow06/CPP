@@ -6,7 +6,47 @@
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:47:19 by malavaud          #+#    #+#             */
-/*   Updated: 2026/11/17 14:47:20 by malavaud         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:48:37 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "PresidentialPardonForm.hpp"
+#include <iostream>
+
+PresidentialPardonForm::PresidentialPardonForm()
+	: AForm("PresidentialPardonForm", 25, 5),
+	target("Default")
+{
+}
+
+PresidentialPardonForm::PresidentialPardonForm(const std::string &target)
+	: AForm("PresidentialPardonForm", 25, 5),
+	target(target)
+{
+}
+
+PresidentialPardonForm::PresidentialPardonForm(
+	const PresidentialPardonForm &other)
+	: AForm(other), target(other.target)
+{
+}
+
+PresidentialPardonForm & PresidentialPardonForm::operator=(
+	const PresidentialPardonForm &other)
+{
+	if (this != &other)
+	{
+		AForm::operator=(other);
+		target = other.target;
+	}
+	return (*this);
+}
+
+PresidentialPardonForm::~PresidentialPardonForm()
+{
+}
+
+void PresidentialPardonForm::executeAction() const
+{
+	std::cout << target << " has been pardonned by Zaphod Beeblerox." << std::endl;
+}

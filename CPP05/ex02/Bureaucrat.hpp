@@ -6,7 +6,7 @@
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 10:22:16 by malavaud          #+#    #+#             */
-/*   Updated: 2026/11/17 13:32:04 by malavaud         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:52:48 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,40 +16,40 @@
 #include <iostream>
 #include <string>
 
-class Form;
+class AForm;
 
 class Bureaucrat
 {
-private:
-	const std::string name;
-	int grade;
+	private:
+		const std::string name;
+		int grade;
 
-public:
-	Bureaucrat();
-	Bureaucrat(const std::string &name, int grade);
-	Bureaucrat(const Bureaucrat &other);
-	Bureaucrat &operator=(const Bureaucrat &other);
-	~Bureaucrat();
+	public:
+		Bureaucrat();
+		Bureaucrat(const std::string &name, int grade);
+		Bureaucrat(const Bureaucrat &other);
+		Bureaucrat &operator=(const Bureaucrat &other);
+		~Bureaucrat();
 
-	std::string getName() const;
-	int getGrade() const;
+		std::string getName() const;
+		int getGrade() const;
+		void executeForm(const AForm &form) const;
+		void signForm(AForm &form);
 
-	void signForm(Form &form);
+		void incrementGrade();
+		void decrementGrade();
 
-	void incrementGrade();
-	void decrementGrade();
-
-	class GradeTooHighException : public std::exception
-	{
-		public:
-			const char *what() const throw();
-	};
-	
-	class GradeTooLowException : public std::exception
-	{
-		public:
-			const char *what() const throw();
-	};
+		class GradeTooHighException : public std::exception
+		{
+			public:
+				const char *what() const throw();
+		};
+		
+		class GradeTooLowException : public std::exception
+		{
+			public:
+				const char *what() const throw();
+		};
 
 };
 

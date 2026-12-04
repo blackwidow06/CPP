@@ -5,13 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/30 10:22:06 by malavaud          #+#    #+#             */
-/*   Updated: 2026/11/17 13:31:56 by malavaud         ###   ########.fr       */
+/*   Created: 2026/11/24 10:47:53 by malavaud          #+#    #+#             */
+/*   Updated: 2026/12/04 12:54:50 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 
 Bureaucrat::Bureaucrat() : name("Default"), grade(150)
 {
@@ -87,7 +87,7 @@ std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat)
 	return (out);
 }
 
-void Bureaucrat::signForm(Form &form)
+void Bureaucrat::signForm(AForm &form)
 {
 	try
 	{
@@ -100,4 +100,20 @@ void Bureaucrat::signForm(Form &form)
 		std::cout << name << " couldn't sign " << form.getName()
 			<< " because " << e.what() << std::endl;
 	}
+}
+
+void Bureaucrat::executeForm(const AForm &form) const
+{
+    try
+    {
+        form.execute(*this);
+        std::cout << name << " executed " << form.getName()
+            << std::endl;
+    }
+    catch (std::exception &e)
+    {
+        std::cout << name << " couldn't execute "
+            << form.getName() << " because " << e.what()
+            << std::endl;
+    }
 }
