@@ -6,7 +6,7 @@
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 16:56:10 by malavaud          #+#    #+#             */
-/*   Updated: 2026/07/06 11:20:00 by malavaud         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:59:46 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include <iostream>
 #include <cmath>
+
 
 class Fixed
 {
