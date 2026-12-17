@@ -6,7 +6,7 @@
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 10:22:06 by malavaud          #+#    #+#             */
-/*   Updated: 2026/11/17 12:59:48 by malavaud         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:44:04 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ Bureaucrat::Bureaucrat() : name("Default"), grade(150)
 	
 }
 
-Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name), grade(grade)
+Bureaucrat::Bureaucrat(const std::string &name, int grade) 
+	: name(name), grade(grade)
 {
 	if (grade < 1)
 		throw GradeTooHighException();

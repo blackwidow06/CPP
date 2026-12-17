@@ -6,7 +6,7 @@
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 10:21:55 by malavaud          #+#    #+#             */
-/*   Updated: 2026/11/17 14:33:50 by malavaud         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:40:12 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int main(void)
 		Bureaucrat bob("Bob", 35);
 		Form contract("Contract", 50, 30);
 
-		std::cout << bob << std::endl;
 		std::cout << contract << std::endl;
 
 		bob.signForm(contract);
@@ -30,20 +29,6 @@ int main(void)
 	catch (std::exception &e)
 	{
 		std::cout << e.what() << std::endl;
-	}
-
-	try
-	{
-		Bureaucrat alice("Alice", 60);
-		Form document("Document", 50, 30);
-
-		alice.signForm(document);
-	}
-	catch (std::exception &e)
-	{
-		std::cout << e.what() << std::endl;
-	}
-
-	return (0);
+	}	
 }
 

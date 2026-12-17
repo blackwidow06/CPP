@@ -6,7 +6,7 @@
 /*   By: malavaud <malavaud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 10:22:06 by malavaud          #+#    #+#             */
-/*   Updated: 2026/11/17 13:31:56 by malavaud         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:33:25 by malavaud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,8 +92,7 @@ void Bureaucrat::signForm(Form &form)
 	try
 	{
 		form.beSigned(*this);
-		std::cout << name << " signed " << form.getName()
-			<< std::endl;
+		std::cout << name << " signed " << form.getName() << std::endl;
 	}
 	catch (std::exception &e)
 	{
